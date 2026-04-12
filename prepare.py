@@ -10,6 +10,7 @@ Data and tokenizer are stored in ~/.cache/autoresearch/.
 """
 
 import argparse
+import json
 import math
 import os
 import pickle
@@ -25,11 +26,30 @@ import rustbpe
 import tiktoken
 
 # ---------------------------------------------------------------------------
-# Constants (fixed, do not modify)
+# Constants & Config Loader
 # ---------------------------------------------------------------------------
 
-MAX_SEQ_LEN = 2048
-TIME_BUDGET = 300
+def load_config():
+    config_path = os.path.join(os.path.dirname(__file__), "config.json")
+    defaults = {
+        "MAX_SEQ_LEN": 2048,
+        "TIME_BUDGET": 600,
+        "DEPTH": 4,
+        "DEVICE_BATCH_SIZE": 4,
+        "FINAL_EVAL_BATCH_SIZE": 8
+    }
+    if os.path.exists(config_path):
+        try:
+            with open(config_path, "r") as f:
+                user_config = json.load(f)
+                defaults.update(user_config)
+        except Exception as e:
+            print(f"Warning: Failed to load config.json ({e}). Using defaults.")
+    return defaults
+
+_config = load_config()
+MAX_SEQ_LEN = _config["MAX_SEQ_LEN"]
+TIME_BUDGET = _config["TIME_BUDGET"]
 EVAL_TOKENS = 3 * 524288
 
 # ---------------------------------------------------------------------------

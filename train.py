@@ -14,7 +14,7 @@ import mlx.core as mx
 import mlx.nn as nn
 from mlx.utils import tree_flatten, tree_map
 
-from prepare import MAX_SEQ_LEN, TIME_BUDGET, Tokenizer, evaluate_bpb, make_dataloader
+from prepare import MAX_SEQ_LEN, TIME_BUDGET, Tokenizer, evaluate_bpb, load_config, make_dataloader
 
 os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
 
@@ -372,10 +372,11 @@ WARMUP_RATIO = 0.0
 WARMDOWN_RATIO = 0.5
 FINAL_LR_FRAC = 0.0
 
-# Model size
-DEPTH = 4  # Note: 16GB RAM limit. Keep (DEPTH * DEVICE_BATCH_SIZE) in check.
-DEVICE_BATCH_SIZE = 4
-FINAL_EVAL_BATCH_SIZE = 8
+# Model size (Loaded from config.json for machine-specific optimization)
+_cfg = load_config()
+DEPTH = _cfg["DEPTH"]
+DEVICE_BATCH_SIZE = _cfg["DEVICE_BATCH_SIZE"]
+FINAL_EVAL_BATCH_SIZE = _cfg["FINAL_EVAL_BATCH_SIZE"]
 STARTUP_EXCLUDE_STEPS = 1
 
 

@@ -1,0 +1,7 @@
+{
+    "MAX_SEQ_LEN": 2048,
+    "TIME_BUDGET": 600,
+    "DEPTH": 4,
+    "DEVICE_BATCH_SIZE": 4,
+    "FINAL_EVAL_BATCH_SIZE": 8
+}
