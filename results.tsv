@@ -1,2 +1,3 @@
 commit	val_bpb	memory_gb	status	description
-7392b28	2.603851	18.9	keep	M4 Mac Mini 16GB Baseline (Matrix LR 0.04, Depth 4, Batch 32)
+7f584af	2.603851	18.9	keep	M4 Mac Mini 16GB Baseline (Matrix LR 0.04, Depth 4, Batch 32)
+5cc1d7b	2.600995	18.5	keep	increase matrix LR to 0.045
