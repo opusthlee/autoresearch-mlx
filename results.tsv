@@ -2,3 +2,7 @@ commit	val_bpb	memory_gb	status	description
 7f584af	2.603851	18.9	keep	M4 Mac Mini 16GB Baseline (Matrix LR 0.04, Depth 4, Batch 32)
 5cc1d7b	2.600995	18.5	keep	increase matrix LR to 0.045
 9d0d69c	2.246591	5.5	keep	switch to eco-background mode (Batch 8)
+f0f80a0	2.890138	0.0	keep	Increase matrix LR to 0.07
+6639e1d	2.73052	0.0	keep	Decrease weight decay to 0.1
+ec11aed	2.751161	0.0	keep	Increase embedding LR to 0.8
+51ac2fe	1.213171	5.97	breakthrough	8h Independent Run (Matrix LR 0.06, Depth 4, Batch 8)
