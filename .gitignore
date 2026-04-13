@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+*.log
+config.json
+run.log
+surfaces.txt
+surface-verify-prompt.md
+build-2-closeout.md
